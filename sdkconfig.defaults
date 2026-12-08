@@ -29,6 +29,10 @@ CONFIG_SPI_MASTER_IN_IRAM=y
 CONFIG_MCPWM_ISR_IRAM_SAFE=y
 CONFIG_MCPWM_CTRL_FUNC_IN_IRAM=y
 
+# esp-now's security module uses protocomm security version 1, which ESP-IDF
+# v6 no longer enables by default
+CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y
+
 # Partition Table
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
