@@ -63,6 +63,9 @@ jobs:
           build/flash_args
 
     - name: Determine Size Delta
+      # informational, not a gate: the base it compares against may not build
+      # with this workflow's ESP-IDF (e.g. right after an ESP-IDF upgrade)
+      continue-on-error: true
       # only run this if the release is published
       if: ${{ github.event.release && github.event.action == 'published' }}
       uses: esp-cpp/esp-idf-size-delta@v1
